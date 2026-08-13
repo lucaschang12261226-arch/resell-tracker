@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resell Tracker | Portfolio Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       THEME VARIABLES
+    ========================================================= */
+    /* 1. CYBER DARK (Default) */
+    body.theme-dark {
+      --bg-main: #07090e;
+      --bg-card: #0f141c;
+      --bg-input: #17202e;
+      --border-color: #1e293b;
+      --border-hover: #3b82f6;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --green-profit: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red-loss: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --btn-add-bg: #ffffff;
+      --btn-add-text: #000000;
+      --card-backdrop: none;
+    }
+
+    /* 2. CRISP LIGHT */
+    body.theme-light {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-input: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-hover: #94a3b8;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-blue: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.15);
+      --green-profit: #16a34a;
+      --green-bg: #dcfce7;
+      --red-loss: #dc2626;
+      --red-bg: #fee2e2;
+      --btn-add-bg: #0f172a;
+      --btn-add-text: #ffffff;
+      --card-backdrop: none;
+    }
+
+    /* 3. WARM ARTISTIC */
+    body.theme-artistic {
+      --bg-main: #fcf8f2;
+      --bg-card: #f3ece0;
+      --bg-input: #e6dcce;
+      --border-color: #d8cbba;
+      --border-hover: #c28e5c;
+      --text-primary: #2c221e;
+      --text-secondary: #6e5d4f;
+      --text-muted: #9c8a78;
+      --accent-blue: #c26d38;
+      --accent-glow: rgba(194, 109, 56, 0.2);
+      --green-profit: #2e6f40;
+      --green-bg: rgba(46, 111, 64, 0.12);
+      --red-loss: #a83232;
+      --red-bg: rgba(168, 50, 50, 0.12);
+      --btn-add-bg: #2c221e;
+      --btn-add-text: #fcf8f2;
+      --card-backdrop: none;
+    }
+
+    /* 4. GAMING AI (CYBERPUNK) */
+    body.theme-gaming {
+      --bg-main: #05050a;
+      --bg-card: #0d0b18;
+      --bg-input: #16122a;
+      --border-color: #2e1065;
+      --border-hover: #00f0ff;
+      --text-primary: #00f0ff;
+      --text-secondary: #c084fc;
+      --text-muted: #7e22ce;
+      --accent-blue: #ff007f;
+      --accent-glow: rgba(255, 0, 127, 0.4);
+      --green-profit: #39ff14;
+      --green-bg: rgba(57, 255, 20, 0.12);
+      --red-loss: #ff0055;
+      --red-bg: rgba(255, 0, 85, 0.15);
+      --btn-add-bg: #00f0ff;
+      --btn-add-text: #05050a;
+      --card-backdrop: none;
+    }
+
+    /* 5. FROSTED GLASS */
+    body.theme-glass {
+      --bg-main: radial-gradient(circle at 10% 20%, #1e1b4b 0%, #0f172a 50%, #020617 100%);
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --bg-input: rgba(255, 255, 255, 0.08);
+      --border-color: rgba(255, 255, 255, 0.12);
+      --border-hover: rgba(255, 255, 255, 0.3);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #818cf8;
+      --accent-glow: rgba(129, 140, 248, 0.3);
+      --green-profit: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.15);
+      --red-loss: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.15);
+      --btn-add-bg: #ffffff;
+      --btn-add-text: #000000;
+      --card-backdrop: blur(16px);
+    }
+
+    /* =========================================================
+       BASE STYLES
+    ========================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body {
+      background: var(--bg-main);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      padding: 2.5rem 1.5rem;
+      min-height: 100vh;
+      font-size: 1.05rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1450px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* --- HEADER & TOP CONTROLS --- */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .theme-selector-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      backdrop-filter: var(--card-backdrop);
+    }
+
+    .theme-select:hover {
+      border-color: var(--border-hover);
+    }
+
+    .header-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .segment-control {
+      display: inline-flex;
+      background: var(--bg-card);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      backdrop-filter: var(--card-backdrop);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      box-shadow: 0 0 10px var(--accent-glow);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: var(--card-backdrop);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* --- PAGES --- */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* --- METRIC STATS CARDS --- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: var(--card-backdrop);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-blue);
+    }
+
+    .stat-card.stat-profit::before {
+      background: var(--green-profit);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .stat-value.profit-pos {
+      color: var(--green-profit);
+    }
+
+    .stat-value.profit-neg {
+      color: var(--red-loss);
+    }
+
+    .balance-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .balance-currency {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .balance-input {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 2rem;
+      font-weight: 700;
+      width: 100%;
+      outline: none;
+      padding: 0 4px;
+    }
+
+    .balance-input:focus {
+      border-bottom-color: var(--accent-blue);
+    }
+
+    /* --- FORM COMPONENT --- */
+    .form-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.75rem;
+      backdrop-filter: var(--card-backdrop);
+    }
+
+    .bubble-form {
+      display: grid;
+      grid-template-columns: 2.5fr 1fr 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .bubble-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-bubble {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .input-bubble::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-bubble:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .btn-add-bubble {
+      background: var(--btn-add-bg);
+      color: var(--btn-add-text);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-add-bubble:hover {
+      opacity: 0.9;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* --- TOOLBAR / SEARCH BAR --- */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    .search-input {
+      max-width: 420px;
+      background: var(--bg-card);
+      font-size: 1.05rem;
+      padding: 12px 18px;
+      backdrop-filter: var(--card-backdrop);
+    }
+
+    /* --- BOARD LAYOUT --- */
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .board-column {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: var(--card-backdrop);
+    }
+
+    .column-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .column-title-bar h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .count-pill {
+      background: var(--bg-input);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* --- ITEM CARDS LIST --- */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .item-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .item-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .item-list::-webkit-scrollbar-thumb {
+      background: var(--bg-input);
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .item-bubble-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .item-bubble-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-right: 1rem;
+    }
+
+    .item-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      text-transform: capitalize;
+    }
+
+    .item-price-tag {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .btn-action-sell {
+      background: var(--green-bg);
+      border: 1px solid var(--green-profit);
+      color: var(--green-profit);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-action-sell:hover {
+      box-shadow: 0 0 10px var(--green-bg);
+    }
+
+    .btn-action-edit,
+    .btn-action-del {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-action-edit:hover {
+      background: var(--bg-main);
+      color: var(--text-primary);
+    }
+
+    .btn-action-del:hover {
+      background: var(--red-bg);
+      color: var(--red-loss);
+    }
+
+    .profit-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .profit-pill.positive {
+      background: var(--green-bg);
+      color: var(--green-profit);
+      border: 1px solid var(--green-profit);
+    }
+
+    .profit-pill.negative {
+      background: var(--red-bg);
+      color: var(--red-loss);
+      border: 1px solid var(--red-loss);
+    }
+
+    /* --- WISHLIST GRID (PORTRAIT RECTANGLE UPDATED) --- */
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .wishlist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: var(--card-backdrop);
+    }
+
+    /* Vertical Portrait Rectangular Image Box (Ideal for trading cards & clothing) */
+    .wishlist-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      padding: 8px;
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .wishlist-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      flex: 1;
+    }
+
+    .btn-move-bought {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-move-bought:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* --- EDIT MODAL --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 440px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-card h3 {
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cancel:hover {
+      background: var(--bg-input);
+    }
+  </style>
+</head>
+
+<body class="theme-dark">
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <!-- TOP LEFT THEME SELECTOR -->
+        <div class="theme-selector-wrapper">
+          <select id="theme-select" class="theme-select">
+            <option value="theme-dark">🌙 Cyber Dark</option>
+            <option value="theme-light">☀️ Crisp Light</option>
+            <option value="theme-artistic">🎨 Warm Artistic</option>
+            <option value="theme-gaming">🎮 Gaming AI</option>
+            <option value="theme-glass">✨ Frosted Glass</option>
+          </select>
+        </div>
+
+        <h1 class="header-title">Resell Tracker</h1>
+
+        <div class="segment-control">
+          <button class="nav-tab active" data-tab="tracker-page">Profit Tracker</button>
+          <button class="nav-tab" data-tab="wishlist-page">Wishlist & Targets</button>
+        </div>
+      </div>
+
+      <button class="btn-secondary" onclick="exportToCSV()">
+        📥 Export CSV
+      </button>
+    </header>
+
+    <!-- PAGE 1: PROFIT TRACKER -->
+    <div id="tracker-page" class="page-view active">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Spent</span>
+          <div class="stat-value" id="total-buy">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Revenue</span>
+          <div class="stat-value" id="total-sold">$0.00</div>
+        </div>
+        <div class="stat-card stat-profit">
+          <span class="stat-label">Net Profit / Loss</span>
+          <div class="stat-value" id="net-profit">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Available Balance</span>
+          <div class="balance-input-wrapper">
+            <span class="balance-currency">$</span>
+            <input type="number" id="balance-input" class="balance-input" step="0.01" placeholder="0.00">
+          </div>
+        </div>
+      </section>
+
+      <div class="form-wrapper">
+        <form id="item-form" class="bubble-form">
+          <input type="text" id="item-name" class="input-bubble" placeholder="Product name" required>
+          <input type="number" id="buy-price" class="input-bubble" step="0.01" min="0" placeholder="Buy price ($)">
+          <input type="number" id="sold-price" class="input-bubble" step="0.01" min="0"
+            placeholder="Sold price (optional)">
+
+          <button type="submit" class="btn-add-bubble">Add Item</button>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" class="input-bubble search-input"
+          placeholder="🔍 Search inventory items...">
+      </div>
+
+      <main class="board-grid">
+        <div class="board-column">
+          <div class="column-title-bar">
+            <h2>Bought Inventory</h2>
+            <span class="count-pill" id="bought-count">0 items</span>
+          </div>
+          <div class="item-list" id="bought-list"></div>
+        </div>
+
+        <div class="board-column">
+          <div class="column-title-bar">
+            <h2>Sold History</h2>
+            <span class="count-pill" id="sold-count">0 items</span>
+          </div>
+          <div class="item-list" id="sold-list"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- PAGE 2: WISHLIST -->
+    <div id="wishlist-page" class="page-view">
+      <div class="form-wrapper">
+        <form id="wishlist-form" class="bubble-form">
+          <input type="text" id="wish-name" class="input-bubble" placeholder="Target product name" required>
+          <input type="number" id="wish-price" class="input-bubble" step="0.01" min="0" placeholder="Target price ($)">
+
+          <label class="input-bubble file-input-bubble" style="cursor:pointer; text-align:center;">
+            📷 Upload Image
+            <input type="file" id="wish-img-input" accept="image/*" style="display:none">
+          </label>
+
+          <button type="submit" class="btn-add-bubble">Add Target</button>
+        </form>
+      </div>
+
+      <div class="wishlist-grid" id="wishlist-list"></div>
+    </div>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-card">
+      <h3>Edit Item Details</h3>
+      <form id="edit-form" class="modal-form">
+        <input type="hidden" id="edit-id">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px; display: block;">Item
+            Name</label>
+          <input type="text" id="edit-name" class="input-bubble" style="width:100%" required>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px; display: block;">Buy Price
+            ($)</label>
+          <input type="number" id="edit-buy" class="input-bubble" style="width:100%" step="0.01" min="0">
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px; display: block;">Sold
+            Price ($)</label>
+          <input type="number" id="edit-sold" class="input-bubble" style="width:100%" step="0.01" min="0"
+            placeholder="Leave blank if unsold">
+        </div>
+        <div class="modal-btns">
+          <button type="submit" class="btn-add-bubble" style="flex:1">Save Changes</button>
+          <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let inventory = JSON.parse(localStorage.getItem('resell_inventory_v3')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('resell_wishlist_v3')) || [];
+    let savedBalance = localStorage.getItem('resell_balance_v3') || '';
+    let savedTheme = localStorage.getItem('resell_theme_v3') || 'theme-dark';
+
+    let currentWishlistImage = "";
+    let searchQuery = "";
+
+    const themeSelect = document.getElementById('theme-select');
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const pageViews = document.querySelectorAll('.page-view');
+
+    const itemForm = document.getElementById('item-form');
+    const boughtList = document.getElementById('bought-list');
+    const soldList = document.getElementById('sold-list');
+    const searchInput = document.getElementById('search-input');
+    const balanceInput = document.getElementById('balance-input');
+
+    const totalBuyEl = document.getElementById('total-buy');
+    const totalSoldEl = document.getElementById('total-sold');
+    const netProfitEl = document.getElementById('net-profit');
+
+    const boughtCountEl = document.getElementById('bought-count');
+    const soldCountEl = document.getElementById('sold-count');
+
+    const wishlistForm = document.getElementById('wishlist-form');
+    const wishImgInput = document.getElementById('wish-img-input');
+    const wishlistList = document.getElementById('wishlist-list');
+
+    const editModal = document.getElementById('edit-modal');
+    const editForm = document.getElementById('edit-form');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.className = savedTheme;
+      themeSelect.value = savedTheme;
+
+      if (savedBalance) balanceInput.value = savedBalance;
+      renderTracker();
+      renderWishlist();
+    });
+
+    themeSelect.addEventListener('change', (e) => {
+      const selectedTheme = e.target.value;
+      document.body.className = selectedTheme;
+      localStorage.setItem('resell_theme_v3', selectedTheme);
+    });
+
+    balanceInput.addEventListener('input', (e) => {
+      localStorage.setItem('resell_balance_v3', e.target.value);
+    });
+
+    navTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        navTabs.forEach(t => t.classList.remove('active'));
+        pageViews.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderTracker();
+    });
+
+    itemForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('item-name');
+      const buyPriceRaw = document.getElementById('buy-price').value;
+      const soldPriceRaw = document.getElementById('sold-price').value;
+
+      const buyPriceVal = buyPriceRaw !== '' ? parseFloat(buyPriceRaw) : 0;
+      const hasSoldPrice = soldPriceRaw !== '' && !isNaN(parseFloat(soldPriceRaw));
+      const soldPriceVal = hasSoldPrice ? parseFloat(soldPriceRaw) : null;
+
+      inventory.push({
+        id: Date.now(),
+        name: nameInput.value.trim(),
+        buyPrice: buyPriceVal,
+        soldPrice: soldPriceVal,
+        isSold: hasSoldPrice
+      });
+
+      saveAndRenderTracker();
+
+      nameInput.value = '';
+      document.getElementById('buy-price').value = '';
+      document.getElementById('sold-price').value = '';
+    });
+
+    function markAsSold(id) {
+      const item = inventory.find(i => i.id === id);
+      if (!item) return;
+
+      const price = prompt(`Enter Sold Price ($) for "${item.name}":`);
+      if (price !== null && price.trim() !== '' && !isNaN(price)) {
+        item.soldPrice = parseFloat(price);
+        item.isSold = true;
+        saveAndRenderTracker();
+      }
+    }
+
+    function openEditModal(id) {
+      const item = inventory.find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-id').value = item.id;
+      document.getElementById('edit-name').value = item.name;
+      document.getElementById('edit-buy').value = item.buyPrice;
+      document.getElementById('edit-sold').value = item.isSold ? item.soldPrice : '';
+
+      editModal.classList.add('open');
+    }
+
+    function closeEditModal() { editModal.classList.remove('open'); }
+
+    editForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = parseInt(document.getElementById('edit-id').value);
+      const item = inventory.find(i => i.id === id);
+
+      if (item) {
+        item.name = document.getElementById('edit-name').value.trim();
+        const buyRaw = document.getElementById('edit-buy').value;
+        const soldRaw = document.getElementById('edit-sold').value;
+
+        item.buyPrice = buyRaw !== '' ? parseFloat(buyRaw) : 0;
+
+        if (soldRaw !== '' && !isNaN(parseFloat(soldRaw))) {
+          item.soldPrice = parseFloat(soldRaw);
+          item.isSold = true;
+        } else {
+          item.soldPrice = null;
+          item.isSold = false;
+        }
+
+        saveAndRenderTracker();
+        closeEditModal();
+      }
+    });
+
+    function deleteItem(id) {
+      if (confirm('Delete this item permanently?')) {
+        inventory = inventory.filter(i => i.id !== id);
+        saveAndRenderTracker();
+      }
+    }
+
+    function saveAndRenderTracker() {
+      localStorage.setItem('resell_inventory_v3', JSON.stringify(inventory));
+      renderTracker();
+    }
+
+    function renderTracker() {
+      boughtList.innerHTML = '';
+      soldList.innerHTML = '';
+
+      let totalBuy = 0;
+      let totalSold = 0;
+      let boughtCount = 0;
+      let soldCount = 0;
+
+      inventory.forEach(item => {
+        totalBuy += item.buyPrice;
+
+        const matchesSearch = item.name.toLowerCase().includes(searchQuery);
+
+        if (!item.isSold) {
+          boughtCount++;
+          if (matchesSearch) {
+            const card = document.createElement('div');
+            card.className = 'item-bubble-card';
+            card.innerHTML = `
+              <div class="item-info">
+                <span class="item-name">${escapeHtml(item.name)}</span>
+                <span class="item-price-tag">Bought: ${formatCurrency(item.buyPrice)}</span>
+              </div>
+              <div class="item-actions">
+                <button class="btn-action-sell" onclick="markAsSold(${item.id})">Mark Sold</button>
+                <button class="btn-action-edit" onclick="openEditModal(${item.id})">Edit</button>
+                <button class="btn-action-del" onclick="deleteItem(${item.id})">✕</button>
+              </div>
+            `;
+            boughtList.appendChild(card);
+          }
+        } else {
+          soldCount++;
+          totalSold += item.soldPrice;
+          const profit = item.soldPrice - item.buyPrice;
+          const isProfitable = profit >= 0;
+
+          if (matchesSearch) {
+            const card = document.createElement('div');
+            card.className = 'item-bubble-card';
+            card.innerHTML = `
+              <div class="item-info">
+                <span class="item-name">${escapeHtml(item.name)}</span>
+                <span class="item-price-tag">Sold: ${formatCurrency(item.soldPrice)} (Cost: ${formatCurrency(item.buyPrice)})</span>
+              </div>
+              <div class="item-actions">
+                <span class="profit-pill ${isProfitable ? 'positive' : 'negative'}">
+                  ${isProfitable ? '+' : ''}${formatCurrency(profit)}
+                </span>
+                <button class="btn-action-edit" onclick="openEditModal(${item.id})">Edit</button>
+                <button class="btn-action-del" onclick="deleteItem(${item.id})">✕</button>
+              </div>
+            `;
+            soldList.appendChild(card);
+          }
+        }
+      });
+
+      const netProfit = totalSold - totalBuy;
+
+      totalBuyEl.textContent = formatCurrency(totalBuy);
+      totalSoldEl.textContent = formatCurrency(totalSold);
+
+      netProfitEl.textContent = formatCurrency(netProfit);
+      netProfitEl.className = `stat-value ${netProfit >= 0 ? 'profit-pos' : 'profit-neg'}`;
+
+      boughtCountEl.textContent = `${boughtCount} items`;
+      soldCountEl.textContent = `${soldCount} items`;
+    }
+
+    /* EXPORT CSV EXACTLY MATCHING YOUR GOOGLE SHEET STRUCTURE */
+    function exportToCSV() {
+      if (inventory.length === 0) {
+        alert("No inventory data to export.");
+        return;
+      }
+
+      const soldItems = inventory.filter(item => item.isSold);
+
+      const totalSpent = inventory.reduce((sum, i) => sum + (i.buyPrice || 0), 0);
+      const totalRevenue = soldItems.reduce((sum, i) => sum + (i.soldPrice || 0), 0);
+      const netProfit = totalRevenue - totalSpent;
+
+      let csvRows = [];
+
+      // Row 1: Totals in B1, E1, and F1
+      csvRows.push(["", totalSpent, "", "", totalRevenue, netProfit].join(","));
+
+      // Row 2: Blank row
+      csvRows.push("");
+
+      // Row 3+: All items on Left (Cols A & B), Sold items on Right (Cols D & E)
+      const maxRows = Math.max(inventory.length, soldItems.length);
+
+      for (let i = 0; i < maxRows; i++) {
+        const inv = inventory[i];
+        const sold = soldItems[i];
+
+        const leftName = inv ? `"${inv.name.replace(/"/g, '""')}"` : "";
+        const leftPrice = inv ? (inv.buyPrice || "") : "";
+
+        const rightName = sold ? `"${sold.name.replace(/"/g, '""')}"` : "";
+        const rightPrice = sold ? (sold.soldPrice || "") : "";
+
+        csvRows.push([
+          leftName,
+          leftPrice,
+          "", // Column C spacer
+          rightName,
+          rightPrice
+        ].join(","));
+      }
+
+      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + csvRows.join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `ResellTracker_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    wishImgInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (evt) => currentWishlistImage = evt.target.result;
+        reader.readAsDataURL(file);
+      }
+    });
+
+    wishlistForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('wish-name');
+      const priceInput = document.getElementById('wish-price');
+
+      wishlist.push({
+        id: Date.now(),
+        name: nameInput.value.trim(),
+        targetPrice: priceInput.value ? parseFloat(priceInput.value) : 0,
+        img: currentWishlistImage || 'https://via.placeholder.com/300x400/17202e/94a3b8?text=No+Image'
+      });
+
+      localStorage.setItem('resell_wishlist_v3', JSON.stringify(wishlist));
+      renderWishlist();
+
+      nameInput.value = '';
+      priceInput.value = '';
+      wishImgInput.value = '';
+      currentWishlistImage = '';
+    });
+
+    function moveToBought(id) {
+      const wishItem = wishlist.find(w => w.id === id);
+      if (!wishItem) return;
+
+      const buyPrice = prompt(`Move "${wishItem.name}" to Bought Inventory.\nEnter Buy Price ($):`, wishItem.targetPrice);
+      if (buyPrice !== null && buyPrice.trim() !== '' && !isNaN(buyPrice)) {
+        inventory.push({
+          id: Date.now(),
+          name: wishItem.name,
+          buyPrice: parseFloat(buyPrice),
+          soldPrice: null,
+          isSold: false
+        });
+
+        wishlist = wishlist.filter(w => w.id !== id);
+        localStorage.setItem('resell_wishlist_v3', JSON.stringify(wishlist));
+        saveAndRenderTracker();
+        renderWishlist();
+      }
+    }
+
+    function deleteWishItem(id) {
+      if (confirm('Delete wishlist item?')) {
+        wishlist = wishlist.filter(w => w.id !== id);
+        localStorage.setItem('resell_wishlist_v3', JSON.stringify(wishlist));
+        renderWishlist();
+      }
+    }
+
+    function renderWishlist() {
+      wishlistList.innerHTML = '';
+      if (wishlist.length === 0) {
+        wishlistList.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1; text-align:center; padding: 2rem;">No wishlist items saved.</p>`;
+        return;
+      }
+
+      wishlist.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'wishlist-card';
+        card.innerHTML = `
+          <img src="${item.img}" class="wishlist-img" alt="${escapeHtml(item.name)}">
+          <div class="wishlist-body">
+            <div>
+              <div class="item-name">${escapeHtml(item.name)}</div>
+              <div class="item-price-tag">Target: ${formatCurrency(item.targetPrice)}</div>
+            </div>
+            <button class="btn-move-bought" onclick="moveToBought(${item.id})">Move to Bought</button>
+            <button class="btn-action-del" style="align-self: flex-end;" onclick="deleteWishItem(${item.id})">Delete</button>
+          </div>
+        `;
+        wishlistList.appendChild(card);
+      });
+    }
+
+    function formatCurrency(val) {
+      return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+    }
+  </script>
+</body>
+
+</html>
